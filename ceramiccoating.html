@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramic Coating – Carsology | Gaithersburg, MD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+        /* ── HERO ── */
+        .cc-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+       .cc-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('img/ceramicfront.webp');
+    background-size: cover;
+    background-position: center;
+}
+        .cc-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.45) 100%);
+        }
+        .cc-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 64px 72px;
+            max-width: 900px;
+        }
+        .cc-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(4rem, 9vw, 9rem);
+            color: #fff;
+            line-height: 0.9;
+            letter-spacing: -1px;
+            margin-bottom: 36px;
+            text-transform: uppercase;
+        }
+        .cc-hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-primary {
+            background: #fff;
+            color: #111;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-hero-primary:hover { background: #f0ede8; }
+        .btn-hero-outline {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,0.35);
+            transition: background 0.2s;
+        }
+        .btn-hero-outline:hover { background: rgba(255,255,255,0.2); }
+
+        /* ── SHARED ── */
+        .section-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 14px;
+        }
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.95;
+        }
+        .inner-1200 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ── WHY SPLIT ── */
+        .why-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 640px;
+            background: #fff;
+        }
+        .why-split-img {
+            background-image: url('img/ceramic2.webp');
+            background-size: cover;
+            background-position: center 30%;            background-size: cover;
+            background-position: center;
+            background-color: #111;
+        }
+        .why-split-text {
+            padding: 80px 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+            color: #111;
+        }
+        .why-split-text .section-eyebrow { color: #999; }
+        .why-split-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 4vw, 3.8rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            margin-bottom: 28px;
+            color: #111;
+        }
+        .why-split-text .divider {
+            width: 48px;
+            height: 1.5px;
+            background: #ccc;
+            margin-bottom: 28px;
+        }
+        .why-split-text p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .why-features { margin-top: 28px; }
+        .why-feature {
+            padding: 16px 0;
+            border-bottom: 1px solid #e8e8e6;
+        }
+        .why-feature:first-child { border-top: 1px solid #e8e8e6; }
+        .why-feature-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 4px;
+        }
+        .why-feature-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ── BENEFITS ── */
+        .benefits {
+            background: #f0ede8;
+            padding: 100px 32px;
+        }
+        .benefits h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        .benefits .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 52px;
+            max-width: 540px;
+            line-height: 1.65;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .benefit-card {
+            background: #fff;
+            padding: 32px 26px;
+        }
+        .benefit-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8b1a1a;
+            margin-bottom: 10px;
+        }
+        .benefit-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: #111;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+        .benefit-desc {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.65;
+        }
+
+        /* ── PACKAGES ── */
+        .cc-packages {
+            background: #fff;
+            color: #111;
+            padding: 100px 32px;
+        }
+        .cc-packages h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        .cc-packages .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 52px;
+            max-width: 600px;
+            line-height: 1.65;
+        }
+        .cc-packages-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            /* NO align-items: start — cards stretch to equal height */
+        }
+        .cc-package-card {
+            border: 1px solid #e8e8e6;
+            border-radius: 14px;
+            padding: 24px 20px 28px;
+            /* Equal height fix */
+            display: flex;
+            flex-direction: column;
+        }
+        .cc-package-card.popular {
+            border-color: #111;
+            border-width: 2px;
+        }
+        .pkg-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #fff;
+            background: #111;
+            padding: 5px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+        .pkg-badge.popular { background: #8b1a1a; }
+        .pkg-year {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            color: #111;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+        .pkg-desc {
+            font-size: 0.83rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .pkg-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 0;
+            flex: 1; /* push footer to bottom */
+        }
+        .pkg-features li {
+            font-size: 0.83rem;
+            color: #333;
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.45;
+        }
+        .pkg-features li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #8b1a1a;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+        .pkg-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #e8e8e6;
+        }
+        .pkg-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .btn-pkg {
+            display: block;
+            width: 100%;
+            background: #111;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-pkg:hover { background: #333; }
+
+        /* ── PAINT CORRECTION ── */
+        .correction {
+            background: #f0ede8;
+            padding: 100px 32px;
+        }
+        .correction .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .correction-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.2rem, 4vw, 3.6rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #111;
+            margin-bottom: 20px;
+        }
+        .correction-left .divider {
+            width: 48px;
+            height: 1.5px;
+            background: #999;
+            margin-bottom: 24px;
+        }
+        .correction-left p {
+            font-size: 0.92rem;
+            color: #444;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .correction-right {
+            background: #fff;
+            border-radius: 14px;
+            padding: 44px 40px;
+        }
+        .correction-right h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.9rem;
+            text-transform: uppercase;
+            line-height: 1;
+            color: #111;
+            margin-bottom: 20px;
+        }
+        .correction-right p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+        .correction-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        .correction-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 14px;
+            color: #333;
+        }
+
+        /* ── SURFACES ── */
+        .surfaces {
+            background: #fff;
+            color: #111;
+            padding: 100px 32px;
+        }
+        .surfaces h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        .surfaces .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 52px;
+            max-width: 560px;
+            line-height: 1.65;
+        }
+        .surfaces-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .surface-card {
+            border: 1px solid #e8e8e6;
+            border-radius: 14px;
+            padding: 28px 22px;
+        }
+        .surface-title {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            color: #111;
+            margin-bottom: 10px;
+        }
+        .surface-desc {
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ── CTA BAND ── */
+        .cc-cta {
+            background: #0f0f0f;
+            padding: 80px 32px;
+        }
+        .cc-cta-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 64px 60px;
+            background: linear-gradient(135deg, rgba(139,26,26,0.25) 0%, transparent 60%);
+        }
+        .cc-cta .section-eyebrow { color: rgba(255,255,255,0.4); }
+        .cc-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .cc-cta p {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 520px;
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+        .cc-cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-cta-white {
+            background: #fff;
+            color: #111;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-cta-white:hover { background: #f0ede8; }
+        .btn-cta-ghost {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            transition: background 0.2s;
+        }
+        .btn-cta-ghost:hover { background: rgba(255,255,255,0.18); }
+
+        /* ── FAQ ── */
+        .cc-faq {
+            background: #fff;
+            color: #111;
+            padding: 100px 32px;
+        }
+        .cc-faq h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        .cc-faq .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 48px;
+        }
+        .faq-list { max-width: 900px; }
+        .faq-item {
+            border: 1px solid #e8e8e6;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 28px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111;
+            gap: 16px;
+        }
+        .faq-icon {
+            font-size: 1.2rem;
+            color: #8b1a1a;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+            line-height: 1;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 28px 22px;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+        /* ── QUOTE FORM ── */
+        .quote-section {
+            background: #0f0f0f;
+            padding: 80px 32px 100px;
+        }
+        .quote-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid rgba(139,26,26,0.5);
+            border-radius: 20px;
+            padding: 60px;
+            background: linear-gradient(135deg, rgba(139,26,26,0.2) 0%, rgba(0,0,0,0) 55%);
+        }
+        .quote-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 12px;
+        }
+        .quote-inner h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 0.95;
+            margin-bottom: 14px;
+        }
+        .quote-inner .quote-sub {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 40px;
+            max-width: 540px;
+            line-height: 1.65;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full { grid-column: span 2; }
+        .form-group label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #fff;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: rgba(255,255,255,0.3); }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-group select option { background: #1a1a1a; color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 140px; }
+        .form-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .btn-form-red {
+            background: #8b1a1a;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-form-red:hover { background: #a52020; }
+        .btn-form-ghost {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+        .btn-form-ghost:hover { border-color: #fff; }
+        .form-disclaimer {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+            margin-top: 16px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 960px) {
+            .cc-hero-content { padding: 0 32px 56px; }
+            .why-split { grid-template-columns: 1fr; }
+            .why-split-img { height: 360px; }
+            .why-split-text { padding: 48px 32px; }
+            .benefits-grid { grid-template-columns: 1fr 1fr; }
+            .cc-packages-grid { grid-template-columns: 1fr 1fr; }
+            .correction .inner { grid-template-columns: 1fr; gap: 40px; }
+            .surfaces-grid { grid-template-columns: repeat(3, 1fr); }
+            .cc-cta-inner { padding: 40px 32px; }
+            .quote-inner { padding: 40px 28px; }
+        }
+        @media (max-width: 540px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+            .cc-packages-grid { grid-template-columns: 1fr; }
+            .surfaces-grid { grid-template-columns: 1fr 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+            .cc-hero-content h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header id="navbar">
+        <nav>
+            <div class="nav-logo">
+                <a href="index.html"><img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="nav-logo-img"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="windowtint.html">Window Tint</a></li>
+                <li><a href="teslatint.html">Tesla Tint</a></li>
+                <li><a href="vehiclewrap.html">Vehicle Wrap</a></li>
+                <li><a href="autodetailing.html">Auto Detailing</a></li>
+                <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-icons">
+    <a href="https://www.instagram.com/carsologyllc/" target="_blank" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="mailto:info.carsology@gmail.com" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="https://www.facebook.com/Carsology-Automotive-Services-61556512824272/" target="_blank" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+</div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="windowtint.html">Window Tint</a>
+            <a href="teslatint.html">Tesla Tint</a>
+            <a href="vehiclewrap.html">Vehicle Wrap</a>
+            <a href="autodetailing.html">Auto Detailing</a>
+            <a href="ceramiccoating.html">Ceramic Coating</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="cc-hero">
+        <div class="cc-hero-bg"></div>
+        <div class="cc-hero-overlay"></div>
+        <div class="cc-hero-content">
+            <h1>Ceramic<br>Coating<br>Protection</h1>
+            <div class="cc-hero-btns">
+                <a href="#contact" class="btn-hero-primary">Get My Quote</a>
+                <a href="tel:2023182995" class="btn-hero-outline">Call Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CERAMIC COATING -->
+    <section class="why-split">
+        <div class="why-split-img"></div>
+        <div class="why-split-text">
+            <p class="section-eyebrow">Why Ceramic Coating</p>
+            <h2>Luxury Protection<br>That Lasts</h2>
+            <div class="divider"></div>
+            <p>Ceramic coating is designed for owners who want more than a clean vehicle. It adds a long-term protective layer that enhances gloss, helps repel water and contaminants, and makes the vehicle easier to maintain over time.</p>
+            <p>The result is a vehicle that not only looks better right away, but stays looking cleaner, sharper, and more refined much longer than untreated surfaces.</p>
+            <div class="why-features">
+                <div class="why-feature">
+                    <div class="why-feature-title">More gloss and depth.</div>
+                    <div class="why-feature-desc">Ceramic coating brings out a richer, sharper finish that gives the vehicle a more premium look.</div>
+                </div>
+                <div class="why-feature">
+                    <div class="why-feature-title">Easier maintenance.</div>
+                    <div class="why-feature-desc">Water, dirt, and grime release more easily, which helps keep the vehicle cleaner between washes.</div>
+                </div>
+                <div class="why-feature">
+                    <div class="why-feature-title">Long-term protection.</div>
+                    <div class="why-feature-desc">Different coating levels let you choose the amount of durability and protection that fits your goals.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+        <div class="inner-1200">
+            <p class="section-eyebrow">What You Get</p>
+            <h2>Why Customers Choose<br>Ceramic Coating</h2>
+            <p class="subtitle">Ceramic coating is not just about shine. It is about protecting the finish, reducing upkeep, and keeping the vehicle looking stronger for longer.</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-tag">Appearance</div>
+                    <div class="benefit-title">Gloss</div>
+                    <p class="benefit-desc">Coating enhances depth, clarity, and reflectivity so the vehicle looks sharper and more refined.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-tag">Protection</div>
+                    <div class="benefit-title">Durability</div>
+                    <p class="benefit-desc">Creates a protective layer against daily contamination, environmental fallout, and wear over time.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-tag">Performance</div>
+                    <div class="benefit-title">Hydrophobic</div>
+                    <p class="benefit-desc">Water beads up and rolls off more easily, helping the surface stay cleaner and making washes easier.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-tag">Ownership</div>
+                    <div class="benefit-title">Maintenance</div>
+                    <p class="benefit-desc">A coated vehicle is easier to care for, easier to wash, and easier to keep looking its best.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="cc-packages">
+        <div class="inner-1200">
+            <p class="section-eyebrow">Carsology Packages</p>
+            <h2>Choose Your<br>Protection Level</h2>
+            <p class="subtitle">Built to be easy to compare. Choose the amount of protection and durability that makes sense for your vehicle and how long you plan to keep it looking its best.</p>
+            <div class="cc-packages-grid">
+
+                <div class="cc-package-card">
+                    <span class="pkg-badge">Entry</span>
+                    <div class="pkg-year">1-Year</div>
+                    <p class="pkg-desc">A strong entry-level coating for daily drivers that want better gloss, water behavior, and easier maintenance.</p>
+                    <ul class="pkg-features">
+                        <li>Paint coating protection</li>
+                        <li>Gloss enhancement</li>
+                        <li>Hydrophobic properties</li>
+                        <li>Easier cleaning</li>
+                        <li>Optional light enhancement</li>
+                    </ul>
+                    <div class="pkg-footer">
+                        <div class="pkg-label">Best Entry Option</div>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="cc-package-card popular">
+                    <span class="pkg-badge popular">Most Popular</span>
+                    <div class="pkg-year">3-Year</div>
+                    <p class="pkg-desc">Our most popular option for customers who want stronger protection, better durability, and excellent value.</p>
+                    <ul class="pkg-features">
+                        <li>Stronger paint protection</li>
+                        <li>Enhanced gloss and depth</li>
+                        <li>Water and dirt resistance</li>
+                        <li>Optional paint correction</li>
+                        <li>Better long-term durability</li>
+                    </ul>
+                    <div class="pkg-footer">
+                        <div class="pkg-label">Best Value</div>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="cc-package-card">
+                    <span class="pkg-badge">Extended</span>
+                    <div class="pkg-year">5-Year</div>
+                    <p class="pkg-desc">Designed for customers who want longer-term protection, stronger performance, and a more premium finish.</p>
+                    <ul class="pkg-features">
+                        <li>Long-term paint protection</li>
+                        <li>Deeper gloss and shine</li>
+                        <li>Improved resistance to elements</li>
+                        <li>Recommended paint correction</li>
+                        <li>Reduced long-term upkeep</li>
+                    </ul>
+                    <div class="pkg-footer">
+                        <div class="pkg-label">Long-Term Protection</div>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="cc-package-card">
+                    <span class="pkg-badge">Premium</span>
+                    <div class="pkg-year">7-Year</div>
+                    <p class="pkg-desc">A premium option for customers who want extended durability, stronger resistance, and a higher-end finish.</p>
+                    <ul class="pkg-features">
+                        <li>Advanced multi-year protection</li>
+                        <li>Higher gloss and depth</li>
+                        <li>Stronger contaminant resistance</li>
+                        <li>Paint correction highly recommended</li>
+                        <li>Reduced long-term upkeep</li>
+                    </ul>
+                    <div class="pkg-footer">
+                        <div class="pkg-label">Premium Durability</div>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="cc-package-card">
+                    <span class="pkg-badge">Ultimate</span>
+                    <div class="pkg-year">10-Year</div>
+                    <p class="pkg-desc">Our highest-level coating for customers who want maximum protection, maximum gloss, and the best long-term result possible.</p>
+                    <ul class="pkg-features">
+                        <li>Maximum durability coating</li>
+                        <li>Highest gloss and finish</li>
+                        <li>Top-tier chemical resistance</li>
+                        <li>Full paint correction recommended</li>
+                        <li>Best long-term investment</li>
+                    </ul>
+                    <div class="pkg-footer">
+                        <div class="pkg-label">Best Overall Result</div>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PAINT CORRECTION -->
+    <section class="correction">
+        <div class="inner">
+            <div class="correction-left">
+                <p class="section-eyebrow">Prep Matters</p>
+                <h2>Paint Correction<br>Before Coating</h2>
+                <div class="divider"></div>
+                <p>Ceramic coating locks in the condition of the surface underneath it. That means the better the finish looks before coating, the better the final result will look once it is protected.</p>
+                <p>Paint correction is not always required, but it is often the best way to maximize gloss, clarity, and the overall appearance before ceramic coating is applied.</p>
+                <p>For customers who want the best visual result possible, correction and coating are the ideal combination.</p>
+            </div>
+            <div class="correction-right">
+                <p class="section-eyebrow">Simple Breakdown</p>
+                <h3>Better Prep =<br>Better Result</h3>
+                <p>Coating protects what is already there. If the paint is already in strong condition, coating will preserve it beautifully. If the paint needs improvement first, correction helps create a noticeably sharper final result.</p>
+                <p>That is why correction is optional for some vehicles and strongly recommended for others.</p>
+                <div class="correction-tags">
+                    <div class="correction-tag">Optional for some vehicles</div>
+                    <div class="correction-tag">Recommended for better gloss</div>
+                    <div class="correction-tag">Best for premium results</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SURFACES -->
+    <section class="surfaces">
+        <div class="inner-1200">
+            <p class="section-eyebrow">More Than Paint</p>
+            <h2>Full Vehicle<br>Coating Options</h2>
+            <p class="subtitle">Ceramic protection can go beyond the paint. Different surfaces can be protected to help the vehicle stay cleaner, look better, and hold up better over time.</p>
+            <div class="surfaces-grid">
+                <div class="surface-card">
+                    <div class="surface-title">Paint</div>
+                    <p class="surface-desc">Main exterior coating for gloss, protection, and easier maintenance.</p>
+                </div>
+                <div class="surface-card">
+                    <div class="surface-title">Wheels</div>
+                    <p class="surface-desc">Helps brake dust release more easily and makes cleaning simpler.</p>
+                </div>
+                <div class="surface-card">
+                    <div class="surface-title">Glass</div>
+                    <p class="surface-desc">Improves water behavior and helps visibility in wet conditions.</p>
+                </div>
+                <div class="surface-card">
+                    <div class="surface-title">Trim</div>
+                    <p class="surface-desc">Protects exterior trim and helps maintain a cleaner finished look.</p>
+                </div>
+                <div class="surface-card">
+                    <div class="surface-title">Interior</div>
+                    <p class="surface-desc">Protection options for interior surfaces to help preserve appearance over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="cc-cta">
+        <div class="cc-cta-inner">
+            <p class="section-eyebrow">Ready to Protect Your Vehicle?</p>
+            <h2>Let's Build the Right<br>Coating Package for You</h2>
+            <p>Whether you want a simple entry-level coating or the strongest long-term protection possible, we'll help you choose the right package for your vehicle, your goals, and how long you want the finish protected.</p>
+            <div class="cc-cta-btns">
+                <a href="#contact" class="btn-cta-white">Get My Quote</a>
+                <a href="tel:2023182995" class="btn-cta-ghost">Call 202-318-2995</a>
+                <a href="mailto:info@carsology.net" class="btn-cta-ghost">Email Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="cc-faq">
+        <div class="inner-1200">
+            <p class="section-eyebrow">FAQ</p>
+            <h2>Ceramic Coating<br>Questions</h2>
+            <p class="subtitle">Clear answers help customers feel informed and make it easier for them to reach out with confidence.</p>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What does ceramic coating do?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Ceramic coating adds a long-lasting protective layer that enhances gloss, repels water, and helps make the vehicle easier to maintain.</div>
+                </div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I choose between 1, 3, 5, 7, or 10 years?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">The right option depends on how long you want protection, how much durability you want, and how long you plan to keep the vehicle looking its best.</div>
+                </div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Do I need paint correction before ceramic coating?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Not always, but it is often recommended. Ceramic coating protects the surface underneath it, so correction can improve the appearance before it is locked in and protected.</div>
+                </div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Can you coat wheels, glass, trim, and interior too?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Yes. We can discuss coating options for paint, wheels, glass, trim, and interior surfaces depending on what level of protection you want.</div>
+                </div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Is ceramic coating worth it?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">For customers who want better gloss, easier maintenance, and longer-term protection, ceramic coating is one of the best ways to preserve the appearance of the vehicle.</div>
+                </div>
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How do I get pricing?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">Reach out for a quote with your vehicle information and what level of protection you are considering. We'll guide you to the right package.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE FORM -->
+    <section class="quote-section" id="contact">
+        <div class="quote-inner">
+            <p class="quote-eyebrow">Get My Ceramic Quote</p>
+            <h2>Request a<br>Ceramic Coating<br>Quote</h2>
+            <p class="quote-sub">Tell us what vehicle you have, which protection level you're considering, and whether you want to discuss paint correction or additional coating options. We'll reply with the best fit for your vehicle.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="(240) 555-1234">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Year / Make / Model</label>
+                    <input type="text" placeholder="2024 BMW M3">
+                </div>
+                <div class="form-group">
+                    <label>Protection Level</label>
+                    <select>
+                        <option value="" disabled selected>Select one</option>
+                        <option>1-Year (Entry)</option>
+                        <option>3-Year (Most Popular)</option>
+                        <option>5-Year (Extended)</option>
+                        <option>7-Year (Premium)</option>
+                        <option>10-Year (Ultimate)</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Paint Correction</label>
+                    <select>
+                        <option value="" disabled selected>Select one</option>
+                        <option>Yes – interested in correction</option>
+                        <option>No – coating only</option>
+                        <option>Not sure – need advice</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea placeholder="Tell us what vehicle you have, which coating level you're interested in, and whether you want wheels, glass, trim, or interior protection discussed too."></textarea>
+                </div>
+            </div>
+            <div class="form-btns">
+                <button class="btn-form-red">Send Request</button>
+                <a href="tel:2023182995" class="btn-form-ghost">Call Now</a>
+                <a href="mailto:info@carsology.net" class="btn-form-ghost">Email Us</a>
+            </div>
+            <p class="form-disclaimer">By submitting, you agree to be contacted by Carsology about your request.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="footer-logo-img">
+                <p class="footer-tagline">Premium automotive window tint, detailing, and vehicle wraps in Gaithersburg, Maryland. Built for drivers who care about quality.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Services</p>
+                <ul>
+                    <li><a href="windowtint.html">Window Tint</a></li>
+                    <li><a href="autodetailing.html">Auto Detailing</a></li>
+                    <li><a href="vehiclewrap.html">Vehicle Wraps</a></li>
+                    <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Location</p>
+                <p>7881 Beechcraft Ave Suite G<br>Gaithersburg, MD 20879</p>
+                <p class="footer-hours"><strong>Mon – Sat</strong> &nbsp; 8AM – 6PM</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=7881+Beechcraft+Ave+Suite+G+Gaithersburg+MD+20879" class="btn btn-outline-sm" target="_blank">Get Directions</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Quick Links</p>
+                <ul>
+                    <li><a href="index.html#gallery">Our Work</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="#contact">Get a Quote</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Carsology. All rights reserved. &bull; <a href="privacy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleFAQ(btn) {
+            const item = btn.closest('.faq-item');
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

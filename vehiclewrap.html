@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Wrap – Carsology | Gaithersburg, MD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .vw-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        .vw-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('img/0004C5DD-F6F3-4AEC-B01A-B4743E261313.webp');
+            background-size: cover;
+            background-position: center 60%;
+        }
+        .vw-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 15%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.3));
+        }
+        .vw-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 60px 120px;
+            max-width: 900px;
+        }
+        .vw-hero-content h1 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+        }
+        .vw-hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-white {
+            background: #fff;
+            color: #111;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn-hero-white:hover { opacity: 0.85; }
+        .btn-hero-ghost {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            transition: border-color 0.2s;
+        }
+        .btn-hero-ghost:hover { border-color: #fff; }
+
+        /* WHY WRAP */
+        .why-wrap {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .why-wrap .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .why-wrap-img {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .why-wrap-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .why-wrap-text .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .why-wrap-text h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .why-wrap-text p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .why-wrap-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .why-wrap-item {
+            background: #f5f5f3;
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .why-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #c0392b;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        .why-wrap-item h4 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .why-wrap-item p {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* WRAP SERVICES */
+        .wrap-services {
+            background: #111;
+            color: #fff;
+            padding: 100px 60px;
+        }
+        .wrap-services .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .wrap-services .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 12px;
+        }
+        .wrap-services h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .wrap-services .subtitle {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 48px;
+            max-width: 700px;
+            line-height: 1.65;
+        }
+        .wrap-services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .wrap-service-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px 24px;
+        }
+        .wrap-service-card .card-eyebrow {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 10px;
+        }
+        .wrap-service-card h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+        .wrap-service-card p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+        .wrap-service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .wrap-service-card ul li {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .wrap-service-card ul li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c0392b;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        /* FINISH OPTIONS */
+        .finish-options {
+            background: #f5f5f3;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .finish-options .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .finish-options .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .finish-options h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .finish-options .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 600px;
+            line-height: 1.65;
+        }
+        .finish-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .finish-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e8e8e6;
+        }
+        .finish-swatch {
+            width: 100%;
+            height: 160px;
+        }
+        .finish-swatch.gloss {
+            background: linear-gradient(135deg, #888 0%, #fff 40%, #aaa 60%, #444 100%);
+        }
+        .finish-swatch.satin {
+            background: linear-gradient(135deg, #666 0%, #ccc 40%, #888 60%, #333 100%);
+            opacity: 0.85;
+        }
+        .finish-swatch.matte {
+            background: #3a3a3a;
+        }
+        .finish-swatch.specialty {
+            background: repeating-linear-gradient(
+                45deg,
+                #1a1a1a 0px, #1a1a1a 8px,
+                #2a2a2a 8px, #2a2a2a 16px
+            );
+        }
+        .finish-card-body {
+            padding: 20px 20px 24px;
+        }
+        .finish-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c0392b;
+            margin-bottom: 6px;
+        }
+        .finish-card-body h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .finish-card-body p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* FULL VS PARTIAL */
+        .wrap-choice {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .wrap-choice .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .wrap-choice .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .wrap-choice h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .wrap-choice .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 600px;
+            line-height: 1.65;
+        }
+        .wrap-choice-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .wrap-choice-text {
+            background: #f5f5f3;
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .wrap-choice-text p {
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .wrap-choice-text p:last-of-type { margin-bottom: 24px; }
+        .wrap-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .wrap-tag {
+            background: #fff;
+            border: 1.5px solid #e8e8e6;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111;
+        }
+        .wrap-choice-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .wrap-choice-card {
+            background: #fff;
+            border: 1px solid #e8e8e6;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .wrap-choice-card-img {
+            width: 100%;
+            height: 120px;
+        }
+        .wrap-choice-card-img.full {
+            background: linear-gradient(135deg, #6b0f0f, #c0392b);
+        }
+        .wrap-choice-card-img.partial {
+            background: linear-gradient(135deg, #444, #888);
+        }
+        .wrap-choice-card-body {
+            padding: 20px 24px 24px;
+        }
+        .wrap-choice-card-body h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .wrap-choice-card-body p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+        .wrap-choice-card-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        .wrap-choice-card-body ul li {
+            font-size: 0.85rem;
+            color: #444;
+            padding: 4px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .wrap-choice-card-body ul li::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c0392b;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        /* WHY CARSOLOGY */
+        .why-carsology {
+            background: #111;
+            color: #fff;
+            padding: 0;
+        }
+        .why-carsology-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+        .why-carsology-img {
+            overflow: hidden;
+        }
+        .why-carsology-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .why-carsology-text {
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .why-carsology-text .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+        }
+        .why-carsology-text h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .why-carsology-text p {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .why-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0 32px;
+        }
+        .why-bullet {
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .why-bullet h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .why-bullet p {
+            font-size: 0.83rem;
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+            line-height: 1.5;
+        }
+        .why-carsology-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* FAQ */
+        .faq {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .faq .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .faq .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .faq h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .faq .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            border: 1px solid #e8e8e6;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 20px 24px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #111;
+        }
+        .faq-q .icon {
+            font-size: 1.2rem;
+            color: #c0392b;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+        .faq-a {
+            display: none;
+            padding: 0 24px 20px;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-a { display: block; }
+
+        /* QUOTE */
+        .wrap-quote {
+            background: #1a0505;
+            padding: 80px 60px 100px;
+        }
+        .wrap-quote .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1f0808;
+            border-radius: 20px;
+            padding: 60px;
+            border: 1px solid rgba(192,57,43,0.2);
+        }
+        .wrap-quote .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 12px;
+        }
+        .wrap-quote h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .wrap-quote .quote-sub {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group.full { grid-column: span 2; }
+        .form-group label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #fff;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: rgba(192,57,43,0.5); }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-group select option { background: #1f0808; color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 140px; }
+        .form-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .form-disclaimer {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+            margin-top: 16px;
+        }
+        .btn-wrap-primary {
+            background: #c0392b;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-wrap-primary:hover { opacity: 0.85; }
+        .btn-wrap-outline {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+        .btn-wrap-outline:hover { border-color: #fff; }
+
+        @media (max-width: 960px) {
+            .why-wrap .inner { grid-template-columns: 1fr; }
+            .wrap-services-grid { grid-template-columns: 1fr 1fr; }
+            .finish-grid { grid-template-columns: 1fr 1fr; }
+            .wrap-choice-layout { grid-template-columns: 1fr; }
+            .why-carsology-inner { grid-template-columns: 1fr; }
+            .why-carsology-img { display: none; }
+            .why-carsology-text { border-radius: 0; padding: 48px 32px; }
+            .vw-hero-content { padding: 0 24px 48px; }
+            .why-wrap, .wrap-services, .finish-options, .wrap-choice, .faq, .wrap-quote { padding-left: 24px; padding-right: 24px; }
+            .wrap-quote .inner { padding: 40px 24px; }
+        }
+        @media (max-width: 540px) {
+            .wrap-services-grid { grid-template-columns: 1fr; }
+            .finish-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header id="navbar">
+        <nav>
+            <div class="nav-logo">
+                <a href="index.html"><img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="nav-logo-img"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="windowtint.html">Window Tint</a></li>
+                <li><a href="teslatint.html">Tesla Tint</a></li>
+                <li><a href="vehiclewrap.html">Vehicle Wrap</a></li>
+                <li><a href="autodetailing.html">Auto Detailing</a></li>
+                <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+           <div class="nav-icons">
+    <a href="https://www.instagram.com/carsologyllc/" target="_blank" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="mailto:info.carsology@gmail.com" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="https://www.facebook.com/Carsology-Automotive-Services-61556512824272/" target="_blank" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+</div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="windowtint.html">Window Tint</a>
+            <a href="teslatint.html">Tesla Tint</a>
+            <a href="vehiclewrap.html">Vehicle Wrap</a>
+            <a href="autodetailing.html">Auto Detailing</a>
+            <a href="ceramiccoating.html">Ceramic Coating</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="vw-hero">
+        <div class="vw-hero-bg"></div>
+        <div class="vw-hero-overlay"></div>
+        <div class="vw-hero-content">
+            <h1>Premium Vinyl<br>Wraps</h1>
+            <div class="vw-hero-btns">
+                <a href="#contact" class="btn-hero-white">Get My Quote</a>
+                <a href="#wrap-options" class="btn-hero-ghost">See Wrap Options</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY WRAP -->
+    <section class="why-wrap">
+        <div class="inner">
+            <div class="why-wrap-img">
+            <img src="img/wrap1.webp" alt="Vehicle wrap">            </div>
+            <div class="why-wrap-text">
+                <p class="eyebrow">Why Wrap Your Vehicle</p>
+                <h2>A New Look Without Repainting</h2>
+                <p>Vinyl wrap is one of the best ways to completely change the look of your vehicle without committing to permanent paint work. Whether you want a full color change, a blacked-out roof, or a cleaner chrome delete, wrap gives you a bold visual upgrade with far more flexibility.</p>
+                <p>It is a popular option for owners who want a more custom appearance while also preserving the paint underneath. Instead of being locked into one finish forever, wrap gives you the ability to transform the vehicle with a more modern and versatile approach.</p>
+                <p>The biggest difference is the visual impact. A well-done wrap can make the vehicle feel completely different, from subtle detail work to a full color change that turns the entire build into something new.</p>
+                <div class="why-wrap-cards">
+                    <div class="why-wrap-item">
+                        <div class="why-dot"></div>
+                        <div>
+                            <h4>Major Visual Transformation</h4>
+                            <p>Wrap gives you one of the biggest appearance upgrades possible without repainting the vehicle.</p>
+                        </div>
+                    </div>
+                    <div class="why-wrap-item">
+                        <div class="why-dot"></div>
+                        <div>
+                            <h4>More Flexible Than Paint</h4>
+                            <p>Choose the finish and style you want without making a permanent change to the original color.</p>
+                        </div>
+                    </div>
+                    <div class="why-wrap-item">
+                        <div class="why-dot"></div>
+                        <div>
+                            <h4>Perfect for Full or Partial Styling</h4>
+                            <p>Go all-in with a full wrap or keep it simple with chrome delete, roof wrap, and detail accents.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WRAP SERVICES -->
+    <section class="wrap-services" id="wrap-options">
+        <div class="inner">
+            <p class="eyebrow">Wrap Services</p>
+            <h2>The Most Popular Wrap Upgrades</h2>
+            <p class="subtitle">These are the services most drivers ask for when they want a cleaner, more custom, and more premium look.</p>
+            <div class="wrap-services-grid">
+                <div class="wrap-service-card">
+                    <p class="card-eyebrow">Full Transformation</p>
+                    <h3>Full Color Change</h3>
+                    <p>The biggest visual upgrade possible. A full color change wrap completely transforms the look of the vehicle while keeping the original paint underneath.</p>
+                    <ul>
+                        <li>Completely changes the appearance</li>
+                        <li>Great for gloss, satin, or matte finishes</li>
+                        <li>Best option for a full custom look</li>
+                    </ul>
+                </div>
+                <div class="wrap-service-card">
+                    <p class="card-eyebrow">Clean &amp; Aggressive</p>
+                    <h3>Chrome Delete</h3>
+                    <p>One of the most popular styling upgrades. Chrome delete blacks out trim and bright details for a cleaner, sharper, more modern finish.</p>
+                    <ul>
+                        <li>Blacks out chrome trim</li>
+                        <li>Makes the vehicle look more refined</li>
+                        <li>Great on luxury and sporty builds</li>
+                    </ul>
+                </div>
+                <div class="wrap-service-card">
+                    <p class="card-eyebrow">Simple Contrast</p>
+                    <h3>Roof Wraps</h3>
+                    <p>A roof wrap is an easy way to add contrast and make the vehicle feel sportier and more premium without wrapping the entire car.</p>
+                    <ul>
+                        <li>Popular black roof look</li>
+                        <li>Adds contrast and depth</li>
+                        <li>Great first styling upgrade</li>
+                    </ul>
+                </div>
+                <div class="wrap-service-card">
+                    <p class="card-eyebrow">Detail Styling</p>
+                    <h3>Accent &amp; Detail Wraps</h3>
+                    <p>Perfect for mirrors, spoilers, trim pieces, hood sections, and smaller styling details that help tie the whole build together.</p>
+                    <ul>
+                        <li>Mirrors, spoilers, and trim</li>
+                        <li>Subtle but high-impact upgrades</li>
+                        <li>Ideal for custom finishing touches</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINISH OPTIONS -->
+    <section class="finish-options">
+        <div class="inner">
+            <p class="eyebrow">Finish Options</p>
+            <h2>Choose the Style That Fits Your Build</h2>
+            <p class="subtitle">The finish you choose changes the whole personality of the vehicle, from clean gloss to more aggressive satin and matte looks.</p>
+            <div class="finish-grid">
+                <div class="finish-card">
+                    <div class="finish-swatch gloss"></div>
+                    <div class="finish-card-body">
+                        <p class="finish-label">Polished Look</p>
+                        <h3>Gloss</h3>
+                        <p>Clean, bright, and close to a painted finish. Great for owners who want a polished, high-end look.</p>
+                    </div>
+                </div>
+                <div class="finish-card">
+                    <div class="finish-swatch satin"></div>
+                    <div class="finish-card-body">
+                        <p class="finish-label">Refined Finish</p>
+                        <h3>Satin</h3>
+                        <p>A smooth finish that sits between gloss and matte. Popular for a more refined and premium custom feel.</p>
+                    </div>
+                </div>
+                <div class="finish-card">
+                    <div class="finish-swatch matte"></div>
+                    <div class="finish-card-body">
+                        <p class="finish-label">Bold Style</p>
+                        <h3>Matte</h3>
+                        <p>A bold, flat finish that creates a more aggressive visual style and stands out immediately.</p>
+                    </div>
+                </div>
+                <div class="finish-card">
+                    <div class="finish-swatch specialty"></div>
+                    <div class="finish-card-body">
+                        <p class="finish-label">Custom Touch</p>
+                        <h3>Specialty Finishes</h3>
+                        <p>Carbon-style, textured, and other detail-focused finishes for accent work and more unique custom touches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL VS PARTIAL -->
+    <section class="wrap-choice">
+        <div class="inner">
+            <p class="eyebrow">Choosing the Right Service</p>
+            <h2>Full Wrap or Smaller Styling Upgrade?</h2>
+            <p class="subtitle">Some owners want a complete transformation. Others want focused upgrades that sharpen the vehicle without changing everything.</p>
+            <div class="wrap-choice-layout">
+                <div class="wrap-choice-text">
+                    <p>The best wrap service depends on how far you want to take the look. A full color change wrap is the biggest transformation possible and completely changes the personality of the vehicle. It is the right choice when you want the car to feel new, custom, and unmistakably different.</p>
+                    <p>Smaller styling upgrades are perfect for owners who want a sharper finish without wrapping the entire vehicle. Chrome delete, roof wraps, and detail accents can still make a major difference while keeping the build cleaner and more subtle.</p>
+                    <p>Both directions work — it just comes down to whether you want a full statement or a more focused styling package.</p>
+                    <div class="wrap-tags">
+                        <span class="wrap-tag">Full Color Change</span>
+                        <span class="wrap-tag">Chrome Delete</span>
+                        <span class="wrap-tag">Roof Wrap</span>
+                        <span class="wrap-tag">Detail Wraps</span>
+                    </div>
+                </div>
+                <div class="wrap-choice-cards">
+                    <div class="wrap-choice-card">
+                        <div class="wrap-choice-card-img full"></div>
+                        <div class="wrap-choice-card-body">
+                            <h3>Full Wrap</h3>
+                            <p>Best for the biggest visual impact and a full custom look.</p>
+                            <ul>
+                                <li>Complete color transformation</li>
+                                <li>Best for full custom builds</li>
+                                <li>Most dramatic result</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="wrap-choice-card">
+                        <div class="wrap-choice-card-img partial"></div>
+                        <div class="wrap-choice-card-body">
+                            <h3>Smaller Upgrades</h3>
+                            <p>Best for subtle but premium styling changes that sharpen the vehicle.</p>
+                            <ul>
+                                <li>Lower commitment than full wrap</li>
+                                <li>Perfect for blacked-out styling</li>
+                                <li>Cleaner, focused visual upgrades</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CARSOLOGY -->
+    <section class="why-carsology">
+        <div class="why-carsology-inner">
+            <div class="why-carsology-img">
+                <img src="img/IMG_4127_2.webp" alt="Wrap install">
+            </div>
+            <div class="why-carsology-text">
+                <p class="eyebrow">Why Choose Carsology</p>
+                <h2>Clean Work Makes All the Difference</h2>
+                <p>A wrap only looks premium when the prep, alignment, edges, and finish are done right. The difference between an average wrap and a clean high-end result comes down to attention to detail.</p>
+                <p>That means taking the time to make the vehicle look intentional, refined, and complete — not rushed. Whether it is a full color change or a simple chrome delete, the goal is always the same: a finished look that feels sharp and premium.</p>
+                <div class="why-bullets">
+                    <div class="why-bullet">
+                        <h4>Better edge work</h4>
+                        <p>Cleaner edges and tighter finishes are what make a wrap look high-end instead of obvious.</p>
+                    </div>
+                    <div class="why-bullet">
+                        <h4>More intentional styling</h4>
+                        <p>Each upgrade should fit the vehicle and the overall build, not just be added for the sake of it.</p>
+                    </div>
+                    <div class="why-bullet">
+                        <h4>Premium final result</h4>
+                        <p>The goal is a wrap that feels refined, sharp, and worth showing off from every angle.</p>
+                    </div>
+                </div>
+                <div class="why-carsology-btns">
+                    <a href="#contact" class="btn-hero-white">Get My Wrap Quote</a>
+                    <a href="tel:+12023182995" class="btn-hero-ghost">Call 202-318-2995</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="inner">
+            <p class="eyebrow">FAQ</p>
+            <h2>Vinyl Wrap Questions</h2>
+            <p class="subtitle">Quick answers that help customers understand the basics without slowing the page down.</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-q">What is a vinyl wrap? <span class="icon">+</span></button>
+                    <div class="faq-a">A vinyl wrap is a film applied over the exterior of the vehicle to change its appearance without repainting it.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Is wrap better than paint? <span class="icon">+</span></button>
+                    <div class="faq-a">It depends on your goals. Wrap is a great option for people who want a different look without making a permanent paint change.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Can I wrap only part of my vehicle? <span class="icon">+</span></button>
+                    <div class="faq-a">Yes. Many customers choose chrome delete, roof wraps, mirror wraps, spoilers, and other detail-focused wrap services instead of a full wrap.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Does wrap protect the paint underneath? <span class="icon">+</span></button>
+                    <div class="faq-a">Wrap adds a layer over the painted surface, which is one of the reasons many owners like it when they want to preserve the original finish.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">What are the most popular wrap upgrades? <span class="icon">+</span></button>
+                    <div class="faq-a">Full color change wraps, chrome delete, roof wraps, and smaller accent or detail wraps are some of the most requested options.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">How do I choose between a full wrap and smaller upgrades? <span class="icon">+</span></button>
+                    <div class="faq-a">A full wrap is best for a complete transformation. Smaller upgrades are best when you want a cleaner, more aggressive look without changing the whole vehicle.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="wrap-quote" id="contact">
+        <div class="inner">
+            <p class="eyebrow">Get My Wrap Quote</p>
+            <h2>Request a Wrap Quote</h2>
+            <p class="quote-sub">Tell us what vehicle you have and what kind of wrap service you are considering. We'll reply with the best options, pricing guidance, and availability.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="(240) 555-1234">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle</label>
+                    <input type="text" placeholder="Year / Make / Model">
+                </div>
+                <div class="form-group">
+                    <label>Service</label>
+                    <select>
+                        <option>Select one</option>
+                        <option>Full Color Change</option>
+                        <option>Chrome Delete</option>
+                        <option>Roof Wrap</option>
+                        <option>Accent / Detail Wrap</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Finish Preference</label>
+                    <select>
+                        <option>Select one</option>
+                        <option>Gloss</option>
+                        <option>Satin</option>
+                        <option>Matte</option>
+                        <option>Specialty / Carbon</option>
+                        <option>Not Sure</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea placeholder="Tell us what vehicle you have, what color or finish you want, and whether you're looking for a full transformation or a smaller styling upgrade."></textarea>
+                </div>
+            </div>
+            <div class="form-btns">
+                <button class="btn-wrap-primary">Send Request</button>
+                <a href="tel:+12023182995" class="btn-wrap-outline">Call Now</a>
+                <a href="sms:+12023182995" class="btn-wrap-outline">Text Us</a>
+            </div>
+            <p class="form-disclaimer">By submitting, you agree to be contacted by Carsology about your request.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="footer-logo-img">
+                <p class="footer-tagline">Premium automotive window tint, detailing, and vehicle wraps in Gaithersburg, Maryland. Built for drivers who care about quality.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Services</p>
+                <ul>
+                    <li><a href="windowtint.html">Window Tint</a></li>
+                    <li><a href="autodetailing.html">Auto Detailing</a></li>
+                    <li><a href="vehiclewrap.html">Vehicle Wraps</a></li>
+                    <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Location</p>
+                <p>7881 Beechcraft Ave Suite G<br>Gaithersburg, MD 20879</p>
+                <p class="footer-hours"><strong>Mon – Sat</strong> &nbsp; 8AM – 6PM</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=7881+Beechcraft+Ave+Suite+G+Gaithersburg+MD+20879" class="btn btn-outline-sm" target="_blank">Get Directions</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Quick Links</p>
+                <ul>
+                    <li><a href="index.html#gallery">Our Work</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="#contact">Get a Quote</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Carsology. All rights reserved. &bull; <a href="privacy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

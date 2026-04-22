@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Detailing – Carsology | Gaithersburg, MD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .ad-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        .ad-hero-bg {
+            position: absolute;
+            inset: 0;
+background-image: url('img/corvette-detail.png');            background-size: cover;
+            background-position: center 40%;
+        }
+        .ad-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 15%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.35));
+        }
+        .ad-hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 60px 120px;
+            max-width: 900px;
+        }
+        .ad-hero-content h1 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+        }
+        .ad-hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-hero-white {
+            background: #fff;
+            color: #111;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn-hero-white:hover { opacity: 0.85; }
+        .btn-hero-ghost {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            transition: border-color 0.2s;
+        }
+        .btn-hero-ghost:hover { border-color: #fff; }
+
+        .why-detail {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .why-detail .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .why-detail-img {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .why-detail-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .why-detail-text .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .why-detail-text h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .why-detail-text hr {
+            border: none;
+            border-top: 1px solid #e8e8e6;
+            margin-bottom: 24px;
+        }
+        .why-detail-text p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .why-points {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 28px;
+        }
+        .why-point {
+            border-top: 1px solid #e8e8e6;
+            padding-top: 16px;
+        }
+        .why-point h4 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .why-point p {
+            font-size: 0.88rem;
+            color: #666;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .detail-packages {
+            background: #f5f5f3;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .detail-packages .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .detail-packages .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .detail-packages h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .detail-packages .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+            max-width: 700px;
+            line-height: 1.65;
+        }
+        .packages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .pkg-row {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 220px 1fr auto;
+            gap: 40px;
+            align-items: center;
+        }
+        .pkg-left .pkg-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            background: #111;
+            color: #fff;
+        }
+        .pkg-badge.popular { background: #7a1515; }
+        .pkg-left h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .pkg-middle p {
+            font-size: 0.88rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .pkg-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 32px;
+        }
+        .pkg-items li {
+            font-size: 0.82rem;
+            color: #444;
+            list-style: none;
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pkg-items li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c0392b;
+            flex-shrink: 0;
+        }
+        .pkg-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .pkg-right .pkg-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .btn-pkg {
+            background: #111;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+        .btn-pkg:hover { opacity: 0.75; }
+
+        .why-premium {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .why-premium .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .why-premium-left .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .why-premium-left h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .why-premium-left hr {
+            border: none;
+            border-top: 1px solid #e8e8e6;
+            margin-bottom: 24px;
+        }
+        .why-premium-point {
+            border-top: 1px solid #e8e8e6;
+            padding: 20px 0;
+        }
+        .why-premium-point h4 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .why-premium-point p {
+            font-size: 0.88rem;
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .why-premium-right {
+            background: #f5f5f3;
+            border-radius: 16px;
+            padding: 36px;
+        }
+        .why-premium-right .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .why-premium-right h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .why-premium-right p {
+            font-size: 0.88rem;
+            color: #666;
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+        .outcome-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .outcome-tag {
+            background: #fff;
+            border: 1.5px solid #e8e8e6;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111;
+        }
+
+        .polish-section {
+            background: #111;
+            color: #fff;
+            padding: 0;
+        }
+        .polish-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+        .polish-img {
+            overflow: hidden;
+        }
+        .polish-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .polish-text {
+            background: #1a1a1a;
+            padding: 60px;
+            border-radius: 0 20px 20px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .polish-text .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+        }
+        .polish-text h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .polish-text p {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .polish-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0 32px;
+        }
+        .polish-bullet {
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .polish-bullet h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .polish-bullet p {
+            font-size: 0.83rem;
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+            line-height: 1.5;
+        }
+        .polish-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .faq {
+            background: #fff;
+            color: #111;
+            padding: 100px 60px;
+        }
+        .faq .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .faq .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .faq h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .faq .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            border: 1px solid #e8e8e6;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 20px 24px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #111;
+        }
+        .faq-q .icon {
+            font-size: 1.2rem;
+            color: #c0392b;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+        .faq-a {
+            display: none;
+            padding: 0 24px 20px;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-a { display: block; }
+
+        .detail-quote {
+            background: #1a0505;
+            padding: 80px 60px 100px;
+        }
+        .detail-quote .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1f0808;
+            border-radius: 20px;
+            padding: 60px;
+            border: 1px solid rgba(192,57,43,0.2);
+        }
+        .detail-quote .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 12px;
+        }
+        .detail-quote h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .detail-quote .quote-sub {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group.full { grid-column: span 2; }
+        .form-group label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #fff;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: rgba(192,57,43,0.5); }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-group select option { background: #1f0808; color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 140px; }
+        .form-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .form-disclaimer {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+            margin-top: 16px;
+        }
+        .btn-detail-primary {
+            background: #c0392b;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-detail-primary:hover { opacity: 0.85; }
+        .btn-detail-outline {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+        .btn-detail-outline:hover { border-color: #fff; }
+
+        @media (max-width: 960px) {
+            .why-detail .inner { grid-template-columns: 1fr; }
+            .why-premium .inner { grid-template-columns: 1fr; }
+            .pkg-row { grid-template-columns: 1fr; gap: 20px; }
+            .pkg-right { text-align: left; }
+            .polish-inner { grid-template-columns: 1fr; }
+            .polish-img { display: none; }
+            .polish-text { border-radius: 0; padding: 48px 32px; }
+            .ad-hero-content { padding: 0 24px 48px; }
+            .why-detail, .detail-packages, .why-premium, .faq, .detail-quote { padding-left: 24px; padding-right: 24px; }
+            .detail-quote .inner { padding: 40px 24px; }
+        }
+        @media (max-width: 540px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+            .pkg-items { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header id="navbar">
+        <nav>
+            <div class="nav-logo">
+                <a href="index.html"><img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="nav-logo-img"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="windowtint.html">Window Tint</a></li>
+                <li><a href="teslatint.html">Tesla Tint</a></li>
+                <li><a href="vehiclewrap.html">Vehicle Wrap</a></li>
+                <li><a href="autodetailing.html">Auto Detailing</a></li>
+                <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          <div class="nav-icons">
+    <a href="https://www.instagram.com/carsologyllc/" target="_blank" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="mailto:info.carsology@gmail.com" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="https://www.facebook.com/Carsology-Automotive-Services-61556512824272/" target="_blank" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+</div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="windowtint.html">Window Tint</a>
+            <a href="teslatint.html">Tesla Tint</a>
+            <a href="vehiclewrap.html">Vehicle Wrap</a>
+            <a href="autodetailing.html">Auto Detailing</a>
+            <a href="ceramiccoating.html">Ceramic Coating</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="ad-hero">
+        <div class="ad-hero-bg"></div>
+        <div class="ad-hero-overlay"></div>
+        <div class="ad-hero-content">
+            <h1>Premium Auto<br>Detailing</h1>
+            <div class="ad-hero-btns">
+                <a href="#contact" class="btn-hero-white">Get My Quote</a>
+                <a href="#packages" class="btn-hero-ghost">See Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY DETAILING -->
+    <section class="why-detail">
+        <div class="inner">
+            <div class="why-detail-img">
+            <img src="img/detailing2.webp" alt="Detailing work">            </div>
+            <div class="why-detail-text">
+                <p class="eyebrow">Why Professional Detailing</p>
+                <h2>The Kind of Clean You Feel Immediately</h2>
+                <hr>
+                <p>A premium detail should do more than make the vehicle look presentable. It should restore the kind of interior freshness, exterior clarity, and overall refinement that makes the car feel elevated again the moment you step into it.</p>
+                <p>That means deeper interior care, stronger exterior presentation, and the kind of finish that feels intentional instead of rushed. The result is not just a cleaned vehicle. It is a vehicle that feels cared for.</p>
+                <div class="why-points">
+                    <div class="why-point">
+                        <h4>Interior comfort matters.</h4>
+                        <p>A cleaner cabin changes the daily driving experience more than most people expect.</p>
+                    </div>
+                    <div class="why-point">
+                        <h4>Exterior presentation matters.</h4>
+                        <p>Gloss, clarity, trim, and finish are what make a vehicle look expensive and well-kept.</p>
+                    </div>
+                    <div class="why-point">
+                        <h4>The right package matters.</h4>
+                        <p>Choosing by outcome instead of random services makes the whole process easier and more premium.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="detail-packages" id="packages">
+        <div class="inner">
+            <p class="eyebrow">Carsology Packages</p>
+            <h2>Four Staple Detail Packages</h2>
+            <p class="subtitle">Built to make choosing simple while still guiding customers toward the level of clean, restoration, and protection they actually want.</p>
+            <div class="packages-list">
+                <div class="pkg-row">
+                    <div class="pkg-left">
+                        <span class="pkg-badge">Entry Package</span>
+                        <h3>Refresh Detail</h3>
+                    </div>
+                    <div class="pkg-middle">
+                        <p>A clean reset for daily-driven vehicles that need a solid interior and exterior refresh without going deep into restoration work.</p>
+                        <ul class="pkg-items">
+                            <li>Exterior hand wash</li>
+                            <li>Wheels cleaned</li>
+                            <li>Door jamb wipe down</li>
+                            <li>Interior vacuum</li>
+                            <li>Major surfaces wiped down</li>
+                            <li>Windows cleaned</li>
+                        </ul>
+                    </div>
+                    <div class="pkg-right">
+                        <span class="pkg-label">Best for Maintenance</span>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="pkg-row">
+                    <div class="pkg-left">
+                        <span class="pkg-badge popular">Most Popular</span>
+                        <h3>Signature Detail</h3>
+                    </div>
+                    <div class="pkg-middle">
+                        <p>Our best all-around package for customers who want the vehicle to feel noticeably cleaner, sharper, and more complete inside and out.</p>
+                        <ul class="pkg-items">
+                            <li>Everything in Refresh</li>
+                            <li>Deeper interior cleaning</li>
+                            <li>Seats cleaned</li>
+                            <li>Cracks and crevices detailed</li>
+                            <li>Spot stain treatment</li>
+                            <li>Exterior protection upgrade</li>
+                        </ul>
+                    </div>
+                    <div class="pkg-right">
+                        <span class="pkg-label">Best All-Around Value</span>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="pkg-row">
+                    <div class="pkg-left">
+                        <span class="pkg-badge">Deep Clean</span>
+                        <h3>Restoration Detail</h3>
+                    </div>
+                    <div class="pkg-middle">
+                        <p>Built for vehicles that need more than a basic cleanup and benefit from deeper restorative work inside and out.</p>
+                        <ul class="pkg-items">
+                            <li>Everything in Signature</li>
+                            <li>Odor treatment</li>
+                            <li>Stain removal focus</li>
+                            <li>Engine bay cleaning</li>
+                            <li>Paint decontamination</li>
+                            <li>Polish / enhancement</li>
+                        </ul>
+                    </div>
+                    <div class="pkg-right">
+                        <span class="pkg-label">Best for Neglected Vehicles</span>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+                <div class="pkg-row">
+                    <div class="pkg-left">
+                        <span class="pkg-badge">Top Tier</span>
+                        <h3>Elite Protection Detail</h3>
+                    </div>
+                    <div class="pkg-middle">
+                        <p>Our flagship package for clients who want their vehicle deeply cleaned, visually enhanced, and protected at the highest level.</p>
+                        <ul class="pkg-items">
+                            <li>Everything in Restoration</li>
+                            <li>Paint enhancement before protection</li>
+                            <li>Ceramic coating</li>
+                            <li>Premium finishing touches</li>
+                            <li>Highest-level presentation</li>
+                            <li>Best long-term result</li>
+                        </ul>
+                    </div>
+                    <div class="pkg-right">
+                        <span class="pkg-label">Best for Premium Buyers</span>
+                        <a href="#contact" class="btn-pkg">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY PREMIUM -->
+    <section class="why-premium">
+        <div class="inner">
+            <div class="why-premium-left">
+                <p class="eyebrow">Why Premium Detailing Is Worth It</p>
+                <h2>Clean It. Restore It. Protect It.</h2>
+                <hr>
+                <div class="why-premium-point">
+                    <h4>Restore the Cabin.</h4>
+                    <p>Interior detailing, stain removal, and odor treatment help bring back the freshness and comfort that daily-driven vehicles lose over time.</p>
+                </div>
+                <div class="why-premium-point">
+                    <h4>Refine the Finish.</h4>
+                    <p>Decontamination and polish help sharpen gloss, improve appearance, and make the vehicle look properly cared for again.</p>
+                </div>
+                <div class="why-premium-point">
+                    <h4>Protect the Vehicle.</h4>
+                    <p>Ceramic protection and premium finishing steps help preserve the look and make the result feel worth the investment long after the detail is done.</p>
+                </div>
+            </div>
+            <div class="why-premium-right">
+                <p class="eyebrow">What Customers Are Really Buying</p>
+                <h3>A Vehicle That Feels Better Every Day</h3>
+                <p>The real value is not just the service itself. It is the daily payoff of getting into a fresher interior, seeing a stronger finish in the sunlight, and knowing the vehicle presents the way it should.</p>
+                <p>That is why the best detailing packages are built around outcomes, not just tasks.</p>
+                <div class="outcome-tags">
+                    <span class="outcome-tag">Interior Freshness</span>
+                    <span class="outcome-tag">Exterior Gloss</span>
+                    <span class="outcome-tag">Odor Removal</span>
+                    <span class="outcome-tag">Paint Enhancement</span>
+                    <span class="outcome-tag">Ceramic Protection</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POLISH SECTION -->
+    <section class="polish-section">
+        <div class="polish-inner">
+            <div class="polish-img">
+                <img src="img/E387E61D-0F13-4ACF-8320-F658E0E106D2.webp" alt="Polish and ceramic coating">
+            </div>
+            <div class="polish-text">
+                <p class="eyebrow">Enhancement &amp; Protection</p>
+                <h2>Polish, Ceramic Coating, and Lasting Finish</h2>
+                <p>For customers who want more than just a clean vehicle, polish and ceramic protection take the result to a different level. Paint enhancement improves the finish visually, while ceramic coating adds longer-term protection and a more premium final presentation.</p>
+                <p>This is the difference between a vehicle that simply looks cleaned up and one that feels fully elevated. When the finish is enhanced and protected properly, the result feels more complete and more worth investing in.</p>
+                <div class="polish-bullets">
+                    <div class="polish-bullet">
+                        <h4>Better gloss and finish</h4>
+                        <p>Polish and paint enhancement help the exterior look sharper, cleaner, and more refined.</p>
+                    </div>
+                    <div class="polish-bullet">
+                        <h4>Longer-term protection</h4>
+                        <p>Ceramic coating helps protect the finish while keeping the vehicle looking easier to maintain.</p>
+                    </div>
+                    <div class="polish-bullet">
+                        <h4>Best for premium buyers</h4>
+                        <p>These upgrades are ideal for customers who want the highest-end result instead of a basic cleanup.</p>
+                    </div>
+                </div>
+                <div class="polish-btns">
+                    <a href="#contact" class="btn-hero-white">Get My Detail Quote</a>
+                    <a href="tel:+12023182995" class="btn-hero-ghost">Call 202-318-2995</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="inner">
+            <p class="eyebrow">FAQ</p>
+            <h2>Detailing Questions</h2>
+            <p class="subtitle">Quick answers that help customers understand the packages without slowing the page down.</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-q">What is included in a detail package? <span class="icon">+</span></button>
+                    <div class="faq-a">It depends on the package level. Our packages are structured from a basic refresh all the way up to deeper restoration and premium protection.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Do you offer interior and exterior detailing? <span class="icon">+</span></button>
+                    <div class="faq-a">Yes. Our detail packages are designed around both interior and exterior results so the vehicle feels complete, not partially cleaned.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Do you remove stains and odors? <span class="icon">+</span></button>
+                    <div class="faq-a">Yes. Stain and odor treatment are included more heavily in the deeper package levels where restoration work is the main focus.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Do you offer engine bay cleaning? <span class="icon">+</span></button>
+                    <div class="faq-a">Yes. Engine bay cleaning is available in our deeper detailing packages for customers who want a more complete restoration-focused result.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Is ceramic coating part of detailing? <span class="icon">+</span></button>
+                    <div class="faq-a">Ceramic coating is one of our premium protection upgrades and is built into our highest-level package for customers who want the best long-term finish.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q">Which package is best for me? <span class="icon">+</span></button>
+                    <div class="faq-a">Refresh is best for a basic reset, Signature is the best all-around option, Restoration is for vehicles needing deeper work, and Elite Protection is for customers who want the full premium treatment.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="detail-quote" id="contact">
+        <div class="inner">
+            <p class="eyebrow">Get My Detail Quote</p>
+            <h2>Request a Detail Quote</h2>
+            <p class="quote-sub">Tell us what vehicle you have and which level of detailing you are interested in. We'll reply with the best package options, pricing guidance, and availability.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="(240) 555-1234">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle</label>
+                    <input type="text" placeholder="Year / Make / Model">
+                </div>
+                <div class="form-group">
+                    <label>Package</label>
+                    <select>
+                        <option>Select one</option>
+                        <option>Refresh Detail</option>
+                        <option>Signature Detail</option>
+                        <option>Restoration Detail</option>
+                        <option>Elite Protection Detail</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Main Goal</label>
+                    <select>
+                        <option>Select one</option>
+                        <option>Basic Refresh</option>
+                        <option>Interior Deep Clean</option>
+                        <option>Exterior Enhancement</option>
+                        <option>Full Restoration</option>
+                        <option>Premium Protection</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea placeholder="Tell us what vehicle you have, what condition it is in, and whether you want a basic refresh, deeper restoration, or premium protection."></textarea>
+                </div>
+            </div>
+            <div class="form-btns">
+                <button class="btn-detail-primary">Send Request</button>
+                <a href="tel:+12023182995" class="btn-detail-outline">Call Now</a>
+                <a href="sms:+12023182995" class="btn-detail-outline">Text Us</a>
+            </div>
+            <p class="form-disclaimer">By submitting, you agree to be contacted by Carsology about your request.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="footer-logo-img">
+                <p class="footer-tagline">Premium automotive window tint, detailing, and vehicle wraps in Gaithersburg, Maryland. Built for drivers who care about quality.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Services</p>
+                <ul>
+                    <li><a href="windowtint.html">Window Tint</a></li>
+                    <li><a href="autodetailing.html">Auto Detailing</a></li>
+                    <li><a href="vehiclewrap.html">Vehicle Wraps</a></li>
+                    <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Location</p>
+                <p>7881 Beechcraft Ave Suite G<br>Gaithersburg, MD 20879</p>
+                <p class="footer-hours"><strong>Mon – Sat</strong> &nbsp; 8AM – 6PM</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=7881+Beechcraft+Ave+Suite+G+Gaithersburg+MD+20879" class="btn btn-outline-sm" target="_blank">Get Directions</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Quick Links</p>
+                <ul>
+                    <li><a href="index.html#gallery">Our Work</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="#contact">Get a Quote</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Carsology. All rights reserved. &bull; <a href="privacy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

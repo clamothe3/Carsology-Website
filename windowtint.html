@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window Tint – Carsology | Gaithersburg, MD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .wt-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .wt-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('img/0004C5DD-F6F3-4AEC-B01A-B4743E261313.webp');
+            background-size: cover;
+            background-position: center;
+        }
+        .wt-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+        }
+        .wt-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+        .film-types {
+            background: #fff;
+            color: #111;
+            padding: 80px 32px 100px;
+        }
+        .film-types .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+        }
+        .film-types h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            line-height: 1.05;
+        }
+        .film-types .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+        }
+        .film-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .film-card {
+            background: #fff;
+            border: 1px solid #e8e8e6;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .film-card-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background-size: cover;
+            background-position: center;
+            background-color: #111;
+        }
+        .film-card-body {
+            padding: 20px 20px 24px;
+        }
+        .film-card-body h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #111;
+        }
+        .film-card-body p {
+            font-size: 0.88rem;
+            color: #555;
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+        .film-card-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        .film-card-body ul li {
+            font-size: 0.85rem;
+            color: #444;
+            padding: 4px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.45;
+        }
+        .film-card-body ul li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #aaa;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+        .packages {
+            background: #f5f5f3;
+            color: #111;
+            padding: 80px 32px 100px;
+        }
+        .packages .inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .packages h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            line-height: 1.05;
+        }
+        .packages .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 48px;
+        }
+        .packages-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .packages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .package-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px 28px;
+        }
+        .package-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .package-card h3 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        .package-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e04a1f;
+            background: rgba(224,74,31,0.1);
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .package-card p {
+            font-size: 0.88rem;
+            color: #555;
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+        .package-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .package-card ul li {
+            font-size: 0.88rem;
+            color: #444;
+            padding: 4px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.45;
+        }
+        .package-card ul li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #aaa;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+        .packages-img {
+            position: sticky;
+            top: 100px;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+        .packages-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quote-section {
+            background: #0f0f0f;
+            padding: 80px 32px 100px;
+        }
+        .quote-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 60px;
+        }
+        .quote-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 12px;
+        }
+        .quote-inner h2 {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .quote-inner .quote-sub {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group.full {
+            grid-column: span 2;
+        }
+        .form-group label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: #fff;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(255,255,255,0.3);
+        }
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+        .form-group select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+        .form-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .btn-form-primary {
+            background: #fff;
+            color: #111;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-form-primary:hover { opacity: 0.85; }
+        .btn-form-outline {
+            background: transparent;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1.5px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s;
+            display: inline-block;
+        }
+        .btn-form-outline:hover { border-color: #fff; }
+        @media (max-width: 960px) {
+            .film-grid { grid-template-columns: 1fr 1fr; }
+            .packages-layout { grid-template-columns: 1fr; }
+            .packages-img { display: none; }
+            .quote-inner { padding: 40px 28px; }
+        }
+        @media (max-width: 540px) {
+            .film-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <header id="navbar">
+        <nav>
+            <div class="nav-logo">
+                <a href="index.html"><img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="nav-logo-img"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="windowtint.html">Window Tint</a></li>
+                <li><a href="teslatint.html">Tesla Tint</a></li>
+                <li><a href="vehiclewrap.html">Vehicle Wrap</a></li>
+                <li><a href="autodetailing.html">Auto Detailing</a></li>
+                <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+           <div class="nav-icons">
+    <a href="https://www.instagram.com/carsologyllc/" target="_blank" aria-label="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="mailto:info.carsology@gmail.com" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+    <a href="https://www.facebook.com/Carsology-Automotive-Services-61556512824272/" target="_blank" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+</div>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="windowtint.html">Window Tint</a>
+            <a href="teslatint.html">Tesla Tint</a>
+            <a href="vehiclewrap.html">Vehicle Wrap</a>
+            <a href="autodetailing.html">Auto Detailing</a>
+            <a href="ceramiccoating.html">Ceramic Coating</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="wt-hero">
+        <div class="wt-hero-bg"></div>
+        <div class="wt-hero-overlay"></div>
+        <h1>Tint the World</h1>
+    </section>
+
+    <!-- FILM TYPES -->
+    <section class="film-types">
+        <div class="inner">
+            <p class="section-eyebrow">Film Types</p>
+            <h2>Choose the Film That Fits Your Goals.</h2>
+            <p class="subtitle">Premium tint options designed for style, comfort, and performance.</p>
+            <div class="film-grid">
+                <div class="film-card">
+                    <div class="film-card-img" style="background-image:url('img/ChatGPT_Image_Mar_30_2026_03_39_47_PM.webp')"></div>
+                    <div class="film-card-body">
+                        <h3>Carbon</h3>
+                        <p>A clean entry point with strong style, privacy, and dependable everyday performance.</p>
+                        <ul>
+                            <li>Up to 58% total solar energy rejection</li>
+                            <li>Up to 59% infrared heat rejection</li>
+                            <li>99% UV rejection</li>
+                            <li>Color-stable, non-metal construction</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-img" style="background-image:url('img/ChatGPT_Image_Mar_30_2026_03_39_51_PM.webp')"></div>
+                    <div class="film-card-body">
+                        <h3>Max Ceramic</h3>
+                        <p>A ceramic upgrade focused on better comfort, clearer visibility, and stronger daily heat control.</p>
+                        <ul>
+                            <li>99% UV rejection</li>
+                            <li>Superior ceramic heat rejection</li>
+                            <li>No signal interference</li>
+                            <li>Clear day and night visibility</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-img" style="background-image:url('img/ChatGPT_Image_Mar_30_2026_03_39_49_PM.webp')"></div>
+                    <div class="film-card-body">
+                        <h3>Koolmax Nano Ceramic</h3>
+                        <p>A premium ceramic option for clients who want a noticeable jump in cabin comfort and heat control.</p>
+                        <ul>
+                            <li>Up to 64% total solar energy rejection</li>
+                            <li>Up to 89% infrared heat rejection</li>
+                            <li>99% UV rejection</li>
+                            <li>High-performance nano ceramic construction</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-img" style="background-image:url('img/ChatGPT_Image_Mar_30_2026_03_40_19_PM.webp')"></div>
+                    <div class="film-card-body">
+                        <h3>Megamax Nano Ceramic</h3>
+                        <p>The top-tier choice for customers who want the best heat control and the strongest overall performance.</p>
+                        <ul>
+                            <li>Up to 72% total solar energy rejection</li>
+                            <li>Up to 98% infrared heat rejection</li>
+                            <li>99% UV rejection</li>
+                            <li>Maximum-performance nano ceramic film</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages">
+        <div class="inner">
+            <p class="section-eyebrow">Packages</p>
+            <h2>Our Most Common Tint Packages.</h2>
+            <p class="subtitle">Hover each package to see exactly which glass areas are included.</p>
+            <div class="packages-layout">
+                <div class="packages-list">
+                    <div class="package-card">
+                        <div class="package-card-top">
+                            <h3>Front Two Windows</h3>
+                            <span class="package-badge">Quick Upgrade</span>
+                        </div>
+                        <p>A simple match-up package for factory rear privacy glass with a clean, subtle finish up front.</p>
+                        <ul>
+                            <li>Includes both front door windows</li>
+                            <li>Ideal for matching darker rear glass</li>
+                            <li>Great everyday appearance upgrade</li>
+                        </ul>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-card-top">
+                            <h3>Sides + Rear</h3>
+                            <span class="package-badge">Most Popular</span>
+                        </div>
+                        <p>The most common package for privacy, comfort, and a more complete tinted look across the cabin.</p>
+                        <ul>
+                            <li>Includes all side windows</li>
+                            <li>Includes rear windshield</li>
+                            <li>Balanced look, privacy, and comfort</li>
+                        </ul>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-card-top">
+                            <h3>Full Car</h3>
+                            <span class="package-badge">Complete</span>
+                        </div>
+                        <p>The most complete setup for customers who want the full premium look and maximum cabin coverage.</p>
+                        <ul>
+                            <li>Includes side windows and rear windshield</li>
+                            <li>Includes the front windshield</li>
+                            <li>Best all-around premium package</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="packages-img">
+                    <img src="img/toy_le-7.webp" alt="Tinted Porsche">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE FORM -->
+    <section class="quote-section" id="contact">
+        <div class="quote-inner">
+            <p class="quote-eyebrow">Get My Free Quote</p>
+            <h2>Request a<br>Window Tint<br>Quote</h2>
+            <p class="quote-sub">Tell us your vehicle and what you want tinted. We'll get back to you with pricing and availability.</p>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="(240) 555-1234">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="you@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Year / Make / Model</label>
+                    <input type="text" placeholder="2024 BMW M3">
+                </div>
+                <div class="form-group">
+                    <label>Service</label>
+                    <select>
+                        <option>Window Tint</option>
+                        <option>Tesla Tint</option>
+                        <option>Vehicle Wrap</option>
+                        <option>Auto Detailing</option>
+                        <option>Ceramic Coating</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Package</label>
+                    <select>
+                        <option>Select one</option>
+                        <option>Front Two Windows</option>
+                        <option>Sides + Rear</option>
+                        <option>Full Car</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Notes</label>
+                    <textarea placeholder="Shade preference, film interest, goals, or any questions..."></textarea>
+                </div>
+            </div>
+            <div class="form-btns">
+                <button class="btn-form-primary">Send Request</button>
+                <a href="tel:+13015551234" class="btn-form-outline">Call Now</a>
+                <a href="sms:+13015551234" class="btn-form-outline">Text Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <img src="img/NEW_CARSOLOGY_LOGO.webp" alt="Carsology" class="footer-logo-img">
+                <p class="footer-tagline">Premium automotive window tint, detailing, and vehicle wraps in Gaithersburg, Maryland. Built for drivers who care about quality.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Services</p>
+                <ul>
+                    <li><a href="windowtint.html">Window Tint</a></li>
+                    <li><a href="autodetailing.html">Auto Detailing</a></li>
+                    <li><a href="vehiclewrap.html">Vehicle Wraps</a></li>
+                    <li><a href="ceramiccoating.html">Ceramic Coating</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Location</p>
+                <p>7881 Beechcraft Ave Suite G<br>Gaithersburg, MD 20879</p>
+                <p class="footer-hours"><strong>Mon – Sat</strong> &nbsp; 8AM – 6PM</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=7881+Beechcraft+Ave+Suite+G+Gaithersburg+MD+20879" class="btn btn-outline-sm" target="_blank">Get Directions</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-heading">Quick Links</p>
+                <ul>
+                    <li><a href="index.html#gallery">Our Work</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="#contact">Get a Quote</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Carsology. All rights reserved. &bull; <a href="privacy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
